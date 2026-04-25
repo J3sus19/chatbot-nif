@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente NIF — Jesús Jiménez · UNACH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-50:  #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-400: #1D9E75;
+      --teal-600: #0F6E56;
+      --gray-50:  #F7F7F5;
+      --gray-100: #EFEFEC;
+      --gray-200: #DDDDD8;
+      --gray-400: #888780;
+      --gray-700: #444441;
+      --gray-900: #1A1A18;
+      --white:    #FFFFFF;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow: 0 2px 24px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-50);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    /* ====== LANDING ====== */
+    #landing {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow);
+      padding: 3rem 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeUp .4s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-50);
+      color: var(--teal-600);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-400); }
+
+    #landing h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.2;
+      margin-bottom: .5rem;
+    }
+    #landing h1 em { font-style: italic; color: var(--teal-400); }
+
+    .landing-sub {
+      font-size: 13px;
+      color: var(--gray-400);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+      max-width: 320px;
+    }
+
+    .info-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      width: 100%;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-child { padding-top: 0; }
+    .info-label {
+      color: var(--gray-400);
+      font-size: 10.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      min-width: 76px;
+      padding-top: 1px;
+      flex-shrink: 0;
+    }
+    .info-value { color: var(--gray-900); font-size: 13px; line-height: 1.45; }
+
+    .btn-enter {
+      background: var(--teal-400);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px 36px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      letter-spacing: .02em;
+      transition: background .15s, transform .1s;
+      width: 100%;
+    }
+    .btn-enter:hover { background: var(--teal-600); }
+    .btn-enter:active { transform: scale(.98); }
+
+    /* ====== CHAT ====== */
+    #chat {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      max-width: 560px;
+      height: 92vh;
+      max-height: 720px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeUp .3s ease;
+    }
+
+    .chat-header {
+      padding: .9rem 1.25rem;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      background: var(--white);
+    }
+    .h-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--teal-50);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; color: var(--teal-600);
+      flex-shrink: 0;
+    }
+    .h-title { font-size: 14px; font-weight: 500; color: var(--gray-900); }
+    .h-sub { font-size: 11px; color: var(--gray-400); margin-top: 1px; }
+    .h-status {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--teal-400);
+    }
+    .s-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-400); }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+    .messages::-webkit-scrollbar { width: 4px; }
+    .messages::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 4px; }
+
+    .msg { display: flex; gap: 8px; align-items: flex-end; max-width: 100%; }
+    .msg.user { flex-direction: row-reverse; }
+
+    .m-avatar {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal-50); color: var(--teal-600);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 500;
+    }
+    .msg.user .m-avatar { background: var(--gray-100); color: var(--gray-400); }
+
+    .bubble {
+      font-size: 13.5px;
+      line-height: 1.65;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      max-width: 80%;
+      color: var(--gray-900);
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+    }
+    .msg.user .bubble {
+      background: var(--teal-400);
+      color: #fff;
+      border-color: transparent;
+      border-radius: 14px;
+      border-bottom-right-radius: 4px;
+    }
+
+    .typing { display: flex; gap: 4px; align-items: center; padding: 3px 0; }
+    .typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gray-400);
+      animation: bounce 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+
+    @keyframes bounce { 0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)} }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: .6rem 1.25rem .75rem;
+      flex-shrink: 0;
+      border-top: 1px solid var(--gray-100);
+    }
+    .sug {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .sug:hover { background: var(--teal-50); color: var(--teal-600); border-color: var(--teal-100); }
+
+    .input-area {
+      padding: .75rem 1.25rem 1rem;
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+      background: var(--white);
+    }
+
+    textarea {
+      flex: 1;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      resize: none;
+      outline: none;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 40px;
+      max-height: 90px;
+      line-height: 1.5;
+      transition: border-color .15s;
+    }
+    textarea:focus { border-color: var(--teal-400); background: var(--white); }
+    textarea::placeholder { color: var(--gray-400); }
+
+    .send-btn {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-400);
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s;
+    }
+    .send-btn:hover { background: var(--teal-600); }
+    .send-btn:disabled { background: var(--gray-100); cursor: not-allowed; }
+    .send-btn svg { fill: #fff; }
+    .send-btn:disabled svg { fill: var(--gray-400); }
+
+    .footer {
+      font-size: 10px;
+      color: var(--gray-400);
+      text-align: center;
+      padding: 0 1.25rem .6rem;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 500px) {
+      #landing { padding: 2rem 1.25rem; }
+      #chat { height: 100dvh; max-height: 100dvh; border-radius: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LANDING -->
+  <div id="landing">
+    <div class="badge"><div class="badge-dot"></div>Asistente activo</div>
+    <h1>Asistente de <em>NIF</em></h1>
+    <p class="landing-sub">Chatbot educativo sobre Normas de Información Financiera · UNACH, Facultad de Contaduría y Administración</p>
+
+    <div class="info-card">
+      <div class="info-row">
+        <span class="info-label">Alumno</span>
+        <span class="info-value">Jesús Eduardo Jiménez Del Valle</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Materia</span>
+        <span class="info-value">Contabilidad y Finanzas — 6° Semestre Grupo O</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Docente</span>
+        <span class="info-value">Nuria González Zúñiga</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Institución</span>
+        <span class="info-value">UNACH</span>
+      </div>
+    </div>
+
+    <button class="btn-enter" onclick="startChat()">Iniciar chatbot →</button>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chat">
+    <div class="chat-header">
+      <div class="h-avatar">NIF</div>
+      <div>
+        <div class="h-title">Asistente NIF</div>
+        <div class="h-sub">Jesús E. Jiménez · UNACH · Contabilidad y Finanzas</div>
+      </div>
+      <div class="h-status"><div class="s-dot"></div>En línea</div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="suggestions" id="sugs">
+      <button class="sug" onclick="useSug(this)">¿Qué son las NIF?</button>
+      <button class="sug" onclick="useSug(this)">¿Cuántas series existen?</button>
+      <button class="sug" onclick="useSug(this)">Marco conceptual NIF</button>
+      <button class="sug" onclick="useSug(this)">Postulados básicos</button>
+      <button class="sug" onclick="useSug(this)">Devengación contable</button>
+      <button class="sug" onclick="useSug(this)">¿Qué es el CINIF?</button>
+      <button class="sug" onclick="useSug(this)">Usuarios de la información</button>
+    </div>
+
+    <div class="input-area">
+      <textarea id="inp" placeholder="Escribe tu pregunta sobre NIF..." rows="1"
+        onkeydown="handleKey(event)" oninput="resize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="send()">
+        <svg width="14" height="14" viewBox="0 0 16 16"><path d="M1 1l14 7-14 7V9.5l10-1.5L1 6.5V1z"/></svg>
+      </button>
+    </div>
+    <div class="footer">Impulsado por Groq · Solo con fines educativos · UNACH 2026</div>
+  </div>
+
+  <script>
+    const SYSTEM = `Eres un asistente educativo especializado en Normas de Información Financiera (NIF) de México, creado para apoyar a estudiantes de Contabilidad y Finanzas de la UNACH.
+
+Responde preguntas sobre:
+- Marco conceptual: NIF A-1 a NIF A-8
+- Postulados básicos: sustancia económica, entidad económica, negocio en marcha, devengación contable, asociación de costos y gastos con ingresos, valuación, dualidad económica, consistencia
+- Normas particulares: Series B, C, D y E
+- Características cualitativas: confiabilidad, relevancia, comprensibilidad, comparabilidad
+- Usuarios internos y externos de la información financiera
+- CINIF: funciones y proceso de emisión de NIF
+- Diferencias entre NIF mexicanas e IFRS/IAS
+- Conceptos: activo, pasivo, capital contable, ingresos, costos, gastos
+
+Reglas:
+- Responde siempre en español, con lenguaje claro para estudiantes universitarios
+- Menciona la NIF específica cuando sea relevante
+- Da ejemplos prácticos sencillos cuando ayuden
+- Máximo 180 palabras salvo que se pida más detalle
+- Si la pregunta no es sobre NIF o contabilidad, indica que solo puedes ayudar con esos temas`;
+
+    let history = [];
+    let busy = false;
+
+    function startChat() {
+      document.getElementById('landing').style.display = 'none';
+      const chat = document.getElementById('chat');
+      chat.style.display = 'flex';
+      addBot('¡Hola, Jesús! Soy tu asistente de NIF. Puedo ayudarte con preguntas sobre las Normas de Información Financiera de México: marco conceptual, postulados básicos, series de normas y más. ¿Con qué empezamos?');
+    }
+
+    function addBot(text) {
+      const m = document.getElementById('messages');
+      const d = document.createElement('div');
+      d.className = 'msg';
+      d.innerHTML = `<div class="m-avatar">NIF</div><div class="bubble">${text.replace(/\n/g,'<br>')}</div>`;
+      m.appendChild(d);
+      m.scrollTop = m.scrollHeight;
+    }
+
+    function addUser(text) {
+      const m = document.getElementById('messages');
+      const d = document.createElement('div');
+      d.className = 'msg user';
+      d.innerHTML = `<div class="m-avatar">JE</div><div class="bubble">${esc(text)}</div>`;
+      m.appendChild(d);
+      m.scrollTop = m.scrollHeight;
+    }
+
+    function showTyping() {
+      const m = document.getElementById('messages');
+      const d = document.createElement('div');
+      d.className = 'msg'; d.id = 'typing';
+      d.innerHTML = `<div class="m-avatar">NIF</div><div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+      m.appendChild(d);
+      m.scrollTop = m.scrollHeight;
+    }
+
+    function removeTyping() { const t = document.getElementById('typing'); if(t) t.remove(); }
+    function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function resize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,90)+'px'; }
+    function handleKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();} }
+
+    function useSug(btn) {
+      document.getElementById('inp').value = btn.textContent;
+      document.getElementById('sugs').style.display = 'none';
+      send();
+    }
+
+    async function send() {
+      if (busy) return;
+      const inp = document.getElementById('inp');
+      const text = inp.value.trim();
+      if (!text) return;
+
+      inp.value = ''; inp.style.height = 'auto';
+      document.getElementById('sendBtn').disabled = true;
+      document.getElementById('sugs').style.display = 'none';
+      busy = true;
+
+      addUser(text);
+      history.push({ role: 'user', content: text });
+      showTyping();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ history, system: SYSTEM })
+        });
+        const data = await res.json();
+        removeTyping();
+        const reply = data.reply || 'Ocurrió un error. Intenta de nuevo.';
+        history.push({ role: 'assistant', content: reply });
+        addBot(reply);
+      } catch(e) {
+        removeTyping();
+        addBot('No pude conectarme. Verifica tu conexión e intenta nuevamente.');
+      }
+
+      busy = false;
+      document.getElementById('sendBtn').disabled = false;
+    }
+  </script>
+</body>
+</html>
